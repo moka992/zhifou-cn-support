@@ -1,0 +1,551 @@
+{
+  "code": "en",
+  "name": "English",
+  "ui": {
+    "brand": "Zhifou Fortune",
+    "home": "Overview",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "support": "Support",
+    "contents": "On this page",
+    "skip": "Skip to content",
+    "updated": "Last updated",
+    "effective": "Effective",
+    "provider": "Developer",
+    "contact": "Contact",
+    "appleEula": "Apple Standard EULA",
+    "applePrivacy": "Apple Privacy Policy",
+    "privacyIntro": "Zhifou Fortune (知否运势) is the China mainland edition of Zhifou: fully offline, with no accounts, no analytics, no advertising and no AI services. What you create stays on your devices. This policy explains exactly what the app does with information.",
+    "termsIntro": "The rules for using Zhifou Fortune: a free app for cultural exploration, reflection and entertainment. Readings are not predictions or professional advice, and you stay in control of your data.",
+    "supportIntro": "Questions, problems, ideas or something that doesn't read right? Write to the developer directly. Every message is read by a person.",
+    "emailUs": "Email the developer",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "reply": "Usually answered within two business days",
+    "faq": "Frequently asked questions",
+    "read": "Read",
+    "backToTop": "Back to top",
+    "languageNote": "This English version is provided for convenience; if versions differ, the Simplified Chinese version prevails.",
+    "integrity": "These pages are published from a public repository that only the developer can change; every revision is visible in its history.",
+    "history": "Revision history",
+    "copyright": "Yusen Wang. All rights reserved.",
+    "tagline": "Tarot, I Ching and the stars, quietly on your iPhone.",
+    "appStore": "Free on the App Store",
+    "heroEyebrow": "Zhifou Fortune · China mainland edition, for iPhone and iPad",
+    "heroTitle": "Read the day.\nKnow yourself.",
+    "heroLede": "Tarot, the I Ching, horoscopes calculated from the real sky and a lunar calendar, in one calm, beautifully made app. Free, private and fully offline.",
+    "heroFacts": [
+      "Free, with no in-app purchases",
+      "No account, no ads, no tracking",
+      "Fully offline"
+    ],
+    "ctaTour": "Take the tour",
+    "ctaPrivacy": "Read the Privacy Policy",
+    "ctaSupport": "Get support",
+    "featuresTitle": "Five ways of looking at a day.",
+    "featuresLede": "Each tradition is presented with care: classical sources, real astronomy and clear writing, without hype or fear.",
+    "features": [
+      {
+        "id": "today",
+        "shot": "01-today",
+        "eyebrow": "Today",
+        "title": "A gentler way to read the day.",
+        "body": "Open Zhifou Fortune to find your card of the day, your sign's horoscope, and the Moon's phase and sign, drawn together into a short outlook for the day.",
+        "points": [
+          "Card of the day and a daily outlook",
+          "Moon phase and Moon sign",
+          "Home Screen and Lock Screen widgets"
+        ]
+      },
+      {
+        "id": "tarot",
+        "shot": "02-reading",
+        "eyebrow": "Tarot",
+        "title": "Ask the cards what's on your mind.",
+        "body": "From a single card to the Celtic Cross and the year ahead: choose a spread, shuffle and turn each card yourself. Every position is read in light of your question.",
+        "points": [
+          "All 78 cards, upright and reversed, with love and career meanings",
+          "Pamela Colman Smith's original 1909 artwork",
+          "A private tarot journal to look back on"
+        ]
+      },
+      {
+        "id": "iching",
+        "shot": "06-iching",
+        "eyebrow": "I Ching",
+        "title": "Cast a hexagram.",
+        "body": "Toss three coins, use the probabilities of the traditional yarrow-stalk method, or cast by the moment of asking with Plum Blossom numerology. Changing lines lead to a second hexagram.",
+        "points": [
+          "All 64 hexagrams with judgment, image and line texts",
+          "Classical text from public-domain editions",
+          "Casts are saved automatically to revisit"
+        ]
+      },
+      {
+        "id": "stars",
+        "shot": "11-chart",
+        "eyebrow": "Stars",
+        "title": "Astrology from the real sky.",
+        "body": "Planet positions are calculated live on your device with established astronomical models, not looked up in tables. Add your birth time and place for a complete natal chart.",
+        "points": [
+          "Daily, weekly and monthly horoscopes for all twelve signs",
+          "A natal chart with houses and aspects",
+          "Transits, progressions, solar arc and solar return"
+        ]
+      },
+      {
+        "id": "calendar",
+        "shot": "05-calendar",
+        "eyebrow": "Calendar",
+        "title": "A calendar with the Moon in it.",
+        "body": "Lunar dates, the 24 solar terms and traditional festivals, side by side with zodiac seasons, retrogrades, lunations and eclipses, plus your own events and anniversaries.",
+        "points": [
+          "Lunar calendar, solar terms and festivals",
+          "Ingresses, stations and eclipses",
+          "Optional iPhone calendar events, read only on your device"
+        ]
+      },
+      {
+        "id": "more",
+        "shot": "12-more",
+        "eyebrow": "Little oracles",
+        "title": "For the small decisions too.",
+        "body": "The Book of Answers, physically simulated dice up to d100, a coin flip and a decision wheel, for questions that don't need a full reading. Shake your iPhone to roll.",
+        "points": [
+          "Dice, coin and wheel, each with a history",
+          "The Book of Answers",
+          "Fine haptics; just shake"
+        ]
+      }
+    ],
+    "shotAlt": {
+      "01-today": "The Today screen with the day's outlook and card of the day",
+      "02-reading": "A tarot reading with cards laid out in their spread and the interpretation below",
+      "06-iching": "A three-coin cast showing the primary and transformed hexagrams and a line text",
+      "11-chart": "A natal chart with planets, houses and aspects",
+      "05-calendar": "The calendar with lunar dates, sky events and personal events",
+      "12-more": "The More screen: Book of Answers, hexagrams, dice, coin and wheel"
+    },
+    "promptTitle": "Another angle? Copy the prompt.",
+    "promptBody": "Every reading is complete on its own, written from Zhifou Fortune's built-in offline texts. There is no AI service in the app and it never goes online. If you'd like to talk a reading through elsewhere, copy a ready-made prompt and paste it into an app of your choice. Whether and where you use it is up to you.",
+    "promptPoints": [
+      [
+        "Built-in",
+        "Instant, private and fully offline."
+      ],
+      [
+        "Preview first",
+        "Expand to see the whole prompt before you copy it."
+      ],
+      [
+        "One tap to copy",
+        "Written to your device's clipboard only; the app sends nothing."
+      ]
+    ],
+    "pillarsTitle": "Private by design.",
+    "pillars": [
+      [
+        "No account",
+        "There is nothing to sign up for and no profile on a server."
+      ],
+      [
+        "Fully offline",
+        "The app makes no network requests and contains no AI services or third-party SDKs."
+      ],
+      [
+        "On your device",
+        "Readings, journal, birth details and plans are stored locally."
+      ],
+      [
+        "Completely free",
+        "No subscriptions, no in-app purchases, no ads."
+      ]
+    ],
+    "craftTitle": "Made with care.",
+    "craft": [
+      [
+        "Six languages",
+        "Simplified and Traditional Chinese, English, Japanese, Korean and Spanish, written for people rather than machine-translated."
+      ],
+      [
+        "iPhone and iPad",
+        "Layouts adapt from the smallest iPhone to the largest iPad, in portrait and landscape."
+      ],
+      [
+        "Accessible",
+        "Supports Dynamic Type, VoiceOver, Reduce Motion and dark mode."
+      ]
+    ],
+    "docsTitle": "Policies and help",
+    "closingTitle": "A quieter way to begin the day.",
+    "closingBody": "Zhifou Fortune is the free China mainland edition of Zhifou, for iPhone and iPad."
+  },
+  "privacy": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "bullets": [
+        "Zhifou Fortune has no accounts and no servers. The developer does not collect, receive or store your personal information.",
+        "Your readings, journal, birth details, events and settings are stored on your device.",
+        "The app runs fully offline: it makes no network requests, contains no AI services, and has no analytics, ads or tracking.",
+        "Copy Prompt only writes text to your device's clipboard; whether to paste it into another app is your choice.",
+        "You can delete any record in the app at any time; deleting the app removes everything it stored."
+      ]
+    },
+    {
+      "id": "who",
+      "title": "1. Who we are and what this policy covers",
+      "paragraphs": [
+        "Zhifou Fortune (知否运势, the \"app\") is the China mainland edition of Zhifou, bundle identifier com.zhifou.fortune.cn, developed and published by the individual developer Yusen Wang (\"we\"). This policy covers the app on iPhone and iPad, its widgets and these web pages.",
+        "We describe how the app handles information in line with the Personal Information Protection Law of the People's Republic of China and other applicable laws. For any privacy question, contact us at wm88889@hotmail.com."
+      ]
+    },
+    {
+      "id": "information",
+      "title": "2. Information the app handles on your device",
+      "paragraphs": [
+        "To work, the app handles and stores the following on your device. None of it is sent to us or to any third party."
+      ],
+      "bullets": [
+        "Birth details you choose to enter: date, optional time and birthplace (name, coordinates and time zone), used to work out your sign, natal chart and outlook. The birthplace is chosen from a city list built into the app.",
+        "Your activity in the app: tarot readings and I Ching casts you save (including the questions and notes you type); results of the dice, coin and wheel; Book of Answers draws.",
+        "Your events: events and anniversaries you create in the app's calendar.",
+        "Preferences: language, appearance and similar settings.",
+        "If you allow calendar access: events from your device's calendars. The app reads them only to display them and does not copy or store them."
+      ]
+    },
+    {
+      "id": "use",
+      "title": "3. How the information is used",
+      "paragraphs": [
+        "This information is used only to provide the features you use: calculating charts and horoscopes, showing your readings and history, showing your calendar, personalising the day's outlook, and composing the prompt text when you tap Copy Prompt. We do not use it for advertising, profiling, analytics or anything unrelated to the app, and we never sell it."
+      ]
+    },
+    {
+      "id": "permissions",
+      "title": "4. System permissions",
+      "bullets": [
+        "Calendar (optional): if you turn on \"Show events from Calendar app\" and allow full calendar access, the app reads events from your device's calendars to show them next to the lunar calendar. Events are processed only on your device. You can turn the display off in the app at any time, or revoke access under Settings > Privacy & Security > Calendars.",
+        "Clipboard: the app writes text to the clipboard only when you tap Copy Prompt. It never reads the clipboard.",
+        "Motion: while the dice, coin or wheel screen is open, the shake gesture reads motion sensor data. It is not stored or sent anywhere, and no permission is needed.",
+        "The app does not use your location, contacts, photos, microphone, camera, health data, advertising identifier or the network."
+      ]
+    },
+    {
+      "id": "prompts",
+      "title": "5. Copy Prompt and sharing",
+      "paragraphs": [
+        "On a reading you can expand a preview of a ready-made prompt and tap Copy Prompt to write it to your device's clipboard, or send it through the share sheet. The prompt may contain: your question (if any); the cards, hexagram, sky or outlook shown on that screen; and, for chart readings, your sign and natal chart positions. Your journal, calendar and other records are never included.",
+        "The app itself never sends the prompt anywhere. If you paste or share it into another app or service (including an AI app), that app or service handles it under its own terms and privacy policy; we are not affiliated with it and cannot control what it does. Before pasting, check the prompt and remove any personal information you don't want to share."
+      ]
+    },
+    {
+      "id": "network",
+      "title": "6. Network and third parties",
+      "paragraphs": [
+        "Everything the app does happens on your device. It makes no network requests, embeds no third-party SDKs, and contains no advertising or analytics components. Birthplace search uses the city list built into the app and does not connect to a map service.",
+        "When you tap a link under Settings > Help & Legal, the system opens these pages in your browser; how the pages work is described in section 12. Services provided by iOS and the App Store, such as app updates and iCloud Backup, are covered by Apple's terms and privacy policy."
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "7. Where data is stored and how it is protected",
+      "paragraphs": [
+        "Data is stored in the app's private storage on your device and in an App Group shared only with Zhifou Fortune's own widgets, protected by iOS Data Protection and your device passcode.",
+        "If you use iCloud Backup or back up your device to a computer, the app's data is included in that backup under Apple's terms, as for any other app. The app has no cloud sync, and we hold no copy of your data."
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "8. How long data is kept",
+      "paragraphs": [
+        "Data stays on your device until you delete it. You can delete individual readings, casts, events and tool results in the app, or clear a whole history. Deleting the app removes all of its data from the device (except in backups you keep). Because we never receive your data, there is nothing for us to keep or delete."
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "9. Your rights",
+      "bullets": [
+        "You can use the app without entering birth details; sign-based features still work.",
+        "Access and copy: everything you've entered is shown in the app at any time, and readings can be exported with the share button.",
+        "Correct and complete: edit your birth details under More > Settings > Birth Details, and edit events and notes at any time.",
+        "Delete: delete any record in the app, or delete the app to remove everything.",
+        "Withdraw permission: turn off \"Show events from Calendar app\" in the app or revoke calendar access in system Settings, without affecting any other feature.",
+        "The app has no account, so there is nothing to close. For any other right you have under the law, or any question about the above, write to wm88889@hotmail.com and we will reply within 15 working days."
+      ]
+    },
+    {
+      "id": "minors",
+      "title": "10. Minors",
+      "paragraphs": [
+        "The app is not directed at children. Minors under 14 should use it under the guidance of a parent or other guardian. Because the app collects no personal information, we do not knowingly collect information from minors. Guardians can manage use with Screen Time and the App Store age rating."
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "11. Sharing and cross-border transfer",
+      "paragraphs": [
+        "We do not provide, entrust or disclose your personal information to any third party, and do not transfer it outside China, because we never receive it. If you choose to email us, the message is carried and stored by the email service we use (Microsoft Outlook), whose servers may be outside mainland China; we use your message and address only to reply."
+      ]
+    },
+    {
+      "id": "website",
+      "title": "12. About these web pages",
+      "paragraphs": [
+        "These pages are static documents hosted on GitHub Pages. They use no cookies, forms, ads or analytics, and load nothing from other sites. GitHub may process technical information such as your IP address to serve and secure the pages, under its own privacy statement; its servers are outside mainland China. The app also includes offline copies of this policy and the Terms of Use in Settings."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "13. Changes to this policy",
+      "paragraphs": [
+        "If the way the app handles information changes, we will update this policy and the date at the top before the change takes effect. Significant changes will also be noted in the app's release notes. Every earlier version is visible in the public revision history."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "14. Contact",
+      "paragraphs": [
+        "Yusen Wang, developer of Zhifou Fortune. Email: wm88889@hotmail.com"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "agreement",
+      "title": "1. Agreement",
+      "paragraphs": [
+        "These Terms of Use (\"Terms\") are an agreement between you and Yusen Wang (\"we\"), the developer of Zhifou Fortune (the \"app\"). By downloading or using the app you agree to these Terms, to Apple's Licensed Application End User License Agreement (the \"Apple EULA\") and to our Privacy Policy. If you don't agree, please don't use the app."
+      ]
+    },
+    {
+      "id": "eligibility",
+      "title": "2. Who can use the app",
+      "paragraphs": [
+        "You may use the app if you have full civil capacity, or have the consent of a parent or other guardian, and meet the App Store age rating. Minors under 14 should use the app under a guardian's guidance."
+      ]
+    },
+    {
+      "id": "license",
+      "title": "3. Your license",
+      "paragraphs": [
+        "Within the limits of the Apple EULA and the App Store terms, we grant you a personal, non-exclusive, non-transferable, revocable license to use the app on Apple devices you own or control. Except where the law expressly allows it, you may not copy, modify, distribute, sell, rent or reverse-engineer the app or create derivative works from it."
+      ]
+    },
+    {
+      "id": "entertainment",
+      "title": "4. For cultural exploration, reflection and entertainment",
+      "paragraphs": [
+        "Tarot, the I Ching, astrology, the Book of Answers and the app's other tools introduce traditional culture and are offered for reflection and entertainment. They cannot predict the future and are not scientifically validated. Please treat them with reason, not superstition.",
+        "Nothing in the app is medical, mental health, legal, financial, investment or other professional advice. Don't base decisions about health, safety, money or legal matters on the app, and don't delay seeking professional help because of anything in it. In an emergency, call your local emergency number."
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "5. Calculations and content",
+      "paragraphs": [
+        "Planet positions, lunar dates, solar terms and eclipse times are calculated on your device with established models. They are accurate enough for everyday use but may differ slightly from official almanacs. Charts depend on the birth details you enter. Interpretations reflect traditional meanings and the developer's own writing, not statements of fact."
+      ]
+    },
+    {
+      "id": "prompts",
+      "title": "6. Copy Prompt",
+      "bullets": [
+        "The app contains no AI services. Copy Prompt only writes a ready-made text to your device's clipboard or hands it to the share sheet.",
+        "Whether and where you paste a prompt is your choice. That app or service has its own terms and privacy policy and may charge fees; you are responsible for complying with them.",
+        "Content produced by other apps or services is not part of this app and does not represent our views; we are not responsible for its accuracy, lawfulness or availability.",
+        "Check the prompt for personal information before pasting it."
+      ]
+    },
+    {
+      "id": "content",
+      "title": "7. Your content",
+      "paragraphs": [
+        "Questions, notes, events and other content you create are yours and are stored on your device. You are responsible for what you enter and share. Please keep your own backups; we cannot recover data deleted from your device."
+      ]
+    },
+    {
+      "id": "conduct",
+      "title": "8. Fair use",
+      "bullets": [
+        "Use the app lawfully and for personal, non-commercial purposes.",
+        "Don't use the app or its content to promote superstition or to deceive, threaten, harass or exploit anyone, including presenting readings as certain predictions, charging money for them, or passing them off as professional advice.",
+        "Don't interfere with the app's operation or security, or try to bulk-extract its source code or content databases."
+      ]
+    },
+    {
+      "id": "free",
+      "title": "9. Price",
+      "paragraphs": [
+        "The app is free, with no in-app purchases, subscriptions or ads. If that ever changes, we will say so clearly in the app and on the App Store before any charge applies, and update these Terms."
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "10. Intellectual property",
+      "paragraphs": [
+        "The app and its design, code, original text, icons and illustrations belong to us and are protected by law. The tarot artwork is Pamela Colman Smith's 1909 deck, which is in the public domain; its restoration and presentation in the app are ours. The I Ching text is based on public-domain editions. City data comes from GeoNames (CC BY 4.0). Open-source components and data are used under their licenses and listed in the app under Settings > About > Acknowledgements.",
+        "\"Rider-Waite\" and \"Rider\" are trademarks of their respective owners. Zhifou Fortune is not affiliated with, sponsored or endorsed by U.S. Games Systems, Inc., Apple or any AI service."
+      ]
+    },
+    {
+      "id": "third-party",
+      "title": "11. Third-party services",
+      "paragraphs": [
+        "The app does not connect to any third-party service. Content you hand to other apps through the share sheet or clipboard, and Apple services such as iOS, the App Store and iCloud, are covered by their own terms and policies, for which we are not responsible."
+      ]
+    },
+    {
+      "id": "availability",
+      "title": "12. Updates and availability",
+      "paragraphs": [
+        "We may update, change or discontinue the app or any feature. Some features may require an update to keep working. The app is offered only on the China mainland App Store; outside mainland China, the international edition of Zhifou is available."
+      ]
+    },
+    {
+      "id": "warranty",
+      "title": "13. Disclaimer",
+      "paragraphs": [
+        "To the fullest extent permitted by law, the app is provided \"as is\" and \"as available\", without warranties of any kind, express or implied, including fitness for a particular purpose, accuracy and non-infringement. We do not promise that the app will be uninterrupted or error-free, or that any reading or calculation is correct or will come true."
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "14. Limitation of liability",
+      "paragraphs": [
+        "To the fullest extent permitted by law, we are not liable for any indirect, incidental, special or consequential damages, or for loss of data, profits or goodwill, arising from the app, from third-party apps or services, or from decisions you make.",
+        "Nothing in these Terms excludes or limits liability that cannot be excluded or limited by law, including liability for personal injury caused to the other party, or for property loss caused intentionally or through gross negligence, or affects your rights under the Law of the People's Republic of China on the Protection of Consumer Rights and Interests and other laws."
+      ]
+    },
+    {
+      "id": "termination",
+      "title": "15. Termination",
+      "paragraphs": [
+        "You can stop using the app at any time by deleting it. If you seriously breach these Terms, your license ends automatically. Sections 4, 5, 10, 13, 14, 17 and 19 survive termination."
+      ]
+    },
+    {
+      "id": "apple",
+      "title": "16. Apple terms",
+      "bullets": [
+        "These Terms are between you and us, not Apple. Apple is not responsible for the app or its content.",
+        "Apple has no obligation to provide any maintenance or support for the app.",
+        "If the app fails to conform to any applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any); to the maximum extent permitted by law, Apple has no other warranty obligation regarding the app.",
+        "We, not Apple, are responsible for addressing any claims relating to the app, including product liability claims, claims that the app fails to conform to legal or regulatory requirements, and consumer protection, privacy or similar claims.",
+        "We, not Apple, are responsible for the investigation, defense, settlement and discharge of any third-party claim that the app or your use of it infringes that third party's intellectual property rights.",
+        "You represent that you are not located in a country subject to a U.S. Government embargo or designated as \"terrorist supporting\", and are not on any U.S. Government list of prohibited or restricted parties.",
+        "You must comply with applicable third-party terms when using the app.",
+        "Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you."
+      ]
+    },
+    {
+      "id": "law",
+      "title": "17. Governing law and disputes",
+      "paragraphs": [
+        "These Terms are governed by the laws of the People's Republic of China (for the purpose of these Terms, excluding the laws of the Hong Kong and Macao Special Administrative Regions and the Taiwan region). If a dispute arises, please contact us first so we can try to resolve it amicably; if that fails, either party may bring the matter before a competent people's court. These Terms do not affect rights you have under mandatory law."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "18. Changes to these Terms",
+      "paragraphs": [
+        "We may update these Terms. We will change the date at the top, and for significant changes we will let you know in the app or its release notes before they take effect. Continuing to use the app afterwards means you accept the updated Terms. Every earlier version is visible in the public revision history."
+      ]
+    },
+    {
+      "id": "general",
+      "title": "19. General",
+      "paragraphs": [
+        "If any part of these Terms is found invalid or unenforceable, the rest remains in effect. Not enforcing a provision is not a waiver of it. You may not transfer these Terms; we may transfer them to a successor of the app who agrees to follow them. These Terms, the Apple EULA and the Privacy Policy are the entire agreement about the app. If these Terms conflict with the Apple EULA, these Terms prevail to the extent Apple's rules allow. This English version is provided for convenience; if versions differ, the Simplified Chinese version prevails."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "20. Contact",
+      "paragraphs": [
+        "Yusen Wang, developer of Zhifou Fortune. Email: wm88889@hotmail.com"
+      ]
+    }
+  ],
+  "support": [
+    {
+      "title": "Contact the developer",
+      "paragraphs": [
+        "Zhifou Fortune is made by one independent developer, Yusen Wang. Bugs, questions, feature wishes or wording that could be better: all welcome, in Chinese or English.",
+        "When reporting a problem, it helps to include your device model, iOS or iPadOS version, the app version (More > Settings > About) and what you did just before it happened."
+      ]
+    },
+    {
+      "title": "Is Zhifou Fortune really free?",
+      "paragraphs": [
+        "Yes. Every feature is free, with no subscriptions, in-app purchases or ads."
+      ]
+    },
+    {
+      "title": "Do I need an account or an internet connection?",
+      "paragraphs": [
+        "Neither. Tarot, the I Ching, horoscopes, charts, the calendar and birthplace search all run on your device, and work in Airplane Mode."
+      ]
+    },
+    {
+      "title": "How is Zhifou Fortune different from the international Zhifou?",
+      "paragraphs": [
+        "Zhifou Fortune is the edition for mainland China and is fully offline: there are no AI interpretations, and each one is replaced by Copy Prompt. Birthplaces are chosen from a built-in city list instead of a map service. Everything else matches the international edition. They are separate apps and don't share data."
+      ]
+    },
+    {
+      "title": "How do I use Copy Prompt?",
+      "paragraphs": [
+        "After a reading, or on a horoscope or chart, scroll to the Deeper reading card below the interpretation. Expand it to preview the whole prompt; tap Copy Prompt to put it on your device's clipboard, or use the share button to send it straight to another app. The app itself sends nothing. Check the prompt for personal information before pasting it elsewhere."
+      ]
+    },
+    {
+      "title": "How do I enter or change my birthplace?",
+      "paragraphs": [
+        "Go to More > Settings > Birth Details, open Birth time & place, type the city's name in Chinese or English and pick it from the list. Coordinates and time zone are filled in from the city. If your birthplace isn't listed, choose the nearest city; the effect on the chart is small."
+      ]
+    },
+    {
+      "title": "Why is my horoscope or chart different from another app's?",
+      "paragraphs": [
+        "Zhifou Fortune calculates the sky for your exact birth details. Check the time, time zone and birthplace under More > Settings > Birth Details. Without a birth time, houses and the Ascendant can't be calculated precisely, so the app uses a solar chart."
+      ]
+    },
+    {
+      "title": "How do I show or hide my iPhone calendar events?",
+      "paragraphs": [
+        "Turn on \"Show events from Calendar app\" under More > Settings and allow calendar access when asked. Turn it off in the same place at any time, or revoke access under Settings > Privacy & Security > Calendars."
+      ]
+    },
+    {
+      "title": "How do I delete my history?",
+      "paragraphs": [
+        "Swipe left on any reading, cast or result to delete it, use Delete All in the Tarot or I Ching Journal, or Clear All in a tool's history. Deleting the app removes all of its data from your device."
+      ]
+    },
+    {
+      "title": "Does Zhifou Fortune back up or sync my data?",
+      "paragraphs": [
+        "Your data is included in your device's iCloud or computer backup, so it comes back when you restore that backup to a new device. The app has no separate cloud sync, and the developer has no copy of your data."
+      ]
+    },
+    {
+      "title": "Can Zhifou Fortune predict the future?",
+      "paragraphs": [
+        "No. Zhifou Fortune is for cultural exploration, reflection and entertainment. Readings are not predictions and are not professional advice of any kind. For health, legal, financial or emotional concerns, please consult a qualified professional."
+      ]
+    },
+    {
+      "title": "Shaking doesn't do anything",
+      "paragraphs": [
+        "Shake works only while the dice, coin or wheel screen is open and in front. Give one short, firm shake rather than continuous shaking, and pause briefly between rolls. You can always tap the button instead."
+      ]
+    },
+    {
+      "title": "Related policies",
+      "paragraphs": [
+        "Apple's standard license agreement for apps on the App Store."
+      ]
+    }
+  ]
+}

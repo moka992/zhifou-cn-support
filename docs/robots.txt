@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moka992.github.io/zhifou-cn-support/sitemap.xml
