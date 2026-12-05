@@ -233,10 +233,10 @@
     },
     {
       "id": "prompts",
-      "title": "5. Copy Prompt and sharing",
+      "title": "5. Copy Prompt",
       "paragraphs": [
-        "On a reading you can expand a preview of a ready-made prompt and tap Copy Prompt to write it to your device's clipboard, or send it through the share sheet. The prompt may contain: your question (if any); the cards, hexagram, sky or outlook shown on that screen; and, for chart readings, your sign and natal chart positions. Your journal, calendar and other records are never included.",
-        "The app itself never sends the prompt anywhere. If you paste or share it into another app or service (including an AI app), that app or service handles it under its own terms and privacy policy; we are not affiliated with it and cannot control what it does. Before pasting, check the prompt and remove any personal information you don't want to share."
+        "On a reading you can expand a preview of a ready-made prompt and tap Copy Prompt to write it to your device's clipboard. The app has no share button or share sheet. The prompt may contain: your question (if any); the cards, hexagram, sky or outlook shown on that screen; and, for chart readings, your sign and natal chart positions. Your journal, calendar and other records are never included.",
+        "The app itself never sends the prompt anywhere. If you paste it into another app or service (including an AI app), that app or service handles it under its own terms and privacy policy; we are not affiliated with it and cannot control what it does. Before pasting, check the prompt and remove any personal information you don't want to share."
       ]
     },
     {
@@ -267,7 +267,7 @@
       "title": "9. Your rights",
       "bullets": [
         "You can use the app without entering birth details; sign-based features still work.",
-        "Access and copy: everything you've entered is shown in the app at any time, and readings can be exported with the share button.",
+        "Access: everything you've entered is shown in the app at any time, and a reading's prompt can be previewed and copied to your device's clipboard.",
         "Correct and complete: edit your birth details under More > Settings > Birth Details, and edit events and notes at any time.",
         "Delete: delete any record in the app, or delete the app to remove everything.",
         "Withdraw permission: turn off \"Show events from Calendar app\" in the app or revoke calendar access in system Settings, without affecting any other feature.",
@@ -351,17 +351,17 @@
       "id": "prompts",
       "title": "6. Copy Prompt",
       "bullets": [
-        "The app contains no AI services. Copy Prompt only writes a ready-made text to your device's clipboard or hands it to the share sheet.",
+        "The app contains no AI services. Copy Prompt only writes a ready-made text to your device's clipboard.",
         "Whether and where you paste a prompt is your choice. That app or service has its own terms and privacy policy and may charge fees; you are responsible for complying with them.",
         "Content produced by other apps or services is not part of this app and does not represent our views; we are not responsible for its accuracy, lawfulness or availability.",
         "Check the prompt for personal information before pasting it."
       ]
     },
     {
-      "id": "content",
+      "id": "your-content",
       "title": "7. Your content",
       "paragraphs": [
-        "Questions, notes, events and other content you create are yours and are stored on your device. You are responsible for what you enter and share. Please keep your own backups; we cannot recover data deleted from your device."
+        "Questions, notes, events and other content you create are yours and are stored on your device. You are responsible for what you enter and for anything you paste into other apps. Please keep your own backups; we cannot recover data deleted from your device."
       ]
     },
     {
@@ -392,7 +392,7 @@
       "id": "third-party",
       "title": "11. Third-party services",
       "paragraphs": [
-        "The app does not connect to any third-party service. Content you hand to other apps through the share sheet or clipboard, and Apple services such as iOS, the App Store and iCloud, are covered by their own terms and policies, for which we are not responsible."
+        "The app does not connect to any third-party service. Content you paste into other apps from the clipboard, and Apple services such as iOS, the App Store and iCloud, are covered by their own terms and policies, for which we are not responsible."
       ]
     },
     {
@@ -496,7 +496,7 @@
     {
       "title": "How do I use Copy Prompt?",
       "paragraphs": [
-        "After a reading, or on a horoscope or chart, scroll to the Deeper reading card below the interpretation. Expand it to preview the whole prompt; tap Copy Prompt to put it on your device's clipboard, or use the share button to send it straight to another app. The app itself sends nothing. Check the prompt for personal information before pasting it elsewhere."
+        "After a reading, or on a horoscope or chart, scroll to the Deeper reading card below the interpretation. Expand it to preview the whole prompt; tap Copy Prompt to put it on your device's clipboard. The app itself sends nothing. Check the prompt for personal information before pasting it elsewhere."
       ]
     },
     {
