@@ -179,11 +179,11 @@
     "docsTitle": "Policies and help",
     "closingTitle": "A quieter way to begin the day.",
     "closingBody": "Zhifou Fortune is the free China mainland edition of Zhifou, for iPhone and iPad.",
-    "app": "Try it online",
+    "app": "Web Version",
     "appIntro": "Tarot, the I Ching, horoscopes, a birth chart, and dice, coin and wheel. Everything is calculated in your browser; nothing is uploaded.",
-    "appCta": "Try it online",
+    "appCta": "Web Version",
     "appMeta": "Web version · no install, no account",
-    "appNoScript": "The online tools need JavaScript.",
+    "appNoScript": "The web version needs JavaScript.",
     "appNote": "The web version does not read your location or calendar and saves nothing; refreshing the page clears it. The 知否运势 app has the full feature set.",
     "appTabs": {
       "tarot": "Tarot",
@@ -306,7 +306,7 @@
       "title": "12. About these web pages",
       "paragraphs": [
         "These pages are static documents hosted on GitHub Pages. They use no cookies, forms, ads or analytics, and load nothing from other sites. GitHub may process technical information such as your IP address to serve and secure the pages, under its own privacy statement; its servers are outside mainland China. The app also includes offline copies of this policy and the Terms of Use in Settings.",
-        "The tarot, I Ching, horoscope, birth chart and tools on the “Try it online” page are calculated by your browser on your device. The questions, birth date and time you enter are not uploaded, stored or sent to anyone, and are cleared when you close or refresh the page."
+        "The tarot, I Ching, horoscope, birth chart and tools in the Web Version are calculated by your browser on your device. The questions, birth date and time you enter are not uploaded, stored or sent to anyone, and are cleared when you close or refresh the page."
       ]
     },
     {
@@ -384,7 +384,8 @@
       "bullets": [
         "Use the app lawfully and for personal, non-commercial purposes.",
         "Don't use the app or its content to promote superstition or to deceive, threaten, harass or exploit anyone, including presenting readings as certain predictions, charging money for them, or passing them off as professional advice.",
-        "Don't interfere with the app's operation or security, or try to bulk-extract its source code or content databases."
+        "Don't interfere with the app's operation or security, or try to bulk-extract its source code or content databases.",
+        "Don't enter, generate or share, in the app or the Web Version, any content that violates the laws and regulations of the People's Republic of China or public order and good morals. We oppose and do not support any such input; you are fully responsible for what you enter."
       ]
     },
     {

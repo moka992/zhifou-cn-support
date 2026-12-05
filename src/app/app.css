@@ -273,3 +273,4 @@ textarea.z-input { resize: vertical; min-height: 56px; }
   .slot.filled, .ghex.building .gl { animation: none !important; }
 }
 .z-btn { white-space: nowrap; }
+.input-note { margin: 8px 0 0 !important; font-size: 12.5px; line-height: 1.5; }
