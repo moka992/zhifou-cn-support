@@ -6,7 +6,11 @@
   --z-surface: #FFFFFF; --z-hairline: #E6DFF3; --z-ink: #1d1b29; --z-ink-2: #5d5970;
   --z-serif: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
   --z-shadow: 0 1px 2px rgba(60, 40, 120, .05), 0 10px 28px -10px rgba(60, 40, 120, .18);
-  background: linear-gradient(180deg, var(--z-sky-top), var(--z-sky-mid) 45%, var(--z-sky-bottom));
+  /* One continuous backdrop for the whole page: soft violet and gold light over the app's sky gradient. */
+  background:
+    radial-gradient(1100px 800px at 100% 0, color-mix(in srgb, var(--z-accent) 16%, transparent), transparent 70%),
+    radial-gradient(900px 700px at 0 55%, color-mix(in srgb, var(--z-gold) 9%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--z-sky-top), var(--z-sky-mid) 45%, var(--z-sky-bottom));
 }
 @media (prefers-color-scheme: dark) {
   .page-app {
@@ -17,10 +21,10 @@
   }
 }
 .page-app .doc-hero { border-bottom: 0; background: transparent; }
-.app-main { padding: 8px 0 120px; position: relative; isolation: isolate; }
-.app-main::before { content: ""; position: absolute; inset: -200px 0 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(520px 520px at 100% 0, color-mix(in srgb, var(--z-accent) 22%, transparent), transparent 70%),
-              radial-gradient(460px 460px at 0 100%, color-mix(in srgb, var(--z-gold) 12%, transparent), transparent 70%); }
+.app-main { padding: 8px 0 120px; }
+/* The header's colour wash fades out instead of stopping at the edge of the header. */
+.page-app .doc-hero { overflow: visible; }
+.page-app .doc-hero .aurora { -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); }
 #app-root { max-width: 760px; margin: 0 auto; }
 
 /* Tabs: the app's floating glass tab bar */
