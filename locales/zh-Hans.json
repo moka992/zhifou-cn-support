@@ -31,8 +31,8 @@
     "copyright": "Yusen Wang。保留所有权利。",
     "tagline": "塔罗、周易与星空，安静地待在你的 iPhone 里。",
     "appStore": "在 App Store 免费获取",
-    "heroEyebrow": "知否运势 · 中国大陆版，适用于 iPhone 和 iPad",
-    "heroTitle": "读懂今天，\n认识自己。",
+    "heroEyebrow": "知否运势 · 中国大陆版",
+    "heroTitle": "读懂今天\n认识自己",
     "heroLede": "塔罗、周易、依真实星空推算的星座运势，以及农历日历，汇聚在一款安静而精致的 App 中。免费、私密，完全离线。",
     "heroFacts": [
       "免费，无任何 App 内购买",
@@ -42,7 +42,7 @@
     "ctaTour": "看看都有什么",
     "ctaPrivacy": "阅读隐私政策",
     "ctaSupport": "获取支持",
-    "featuresTitle": "看待一天的六种方式。",
+    "featuresTitle": "看待一天的六种方式",
     "featuresLede": "每一种传统都被认真对待：经典原文、真实的天文计算与清晰的文字，不夸大，也不制造焦虑。",
     "features": [
       {
@@ -126,7 +126,7 @@
       "05-calendar": "日历，显示农历、星象事件与日程",
       "12-more": "“更多”页面：答案之书、六十四卦、骰子、抛硬币与转盘"
     },
-    "promptTitle": "想换个角度？复制提示词。",
+    "promptTitle": "想换个角度？复制提示词",
     "promptBody": "每一次解读都由知否运势内置的离线文本写成，本身就是完整的。App 里没有任何 AI 服务，也不会联网。如果你想换个角度聊聊，可以复制整理好的提示词，自行粘贴到你常用的应用中。是否使用、用在哪里，都由你决定。",
     "promptPoints": [
       [
@@ -142,7 +142,7 @@
         "只写入本机剪贴板，App 不会发送任何内容。"
       ]
     ],
-    "pillarsTitle": "隐私，从设计开始。",
+    "pillarsTitle": "隐私，从设计开始",
     "pillars": [
       [
         "无需账户",
@@ -161,7 +161,7 @@
         "没有订阅，没有 App 内购买，没有广告。"
       ]
     ],
-    "craftTitle": "用心打磨。",
+    "craftTitle": "用心打磨",
     "craft": [
       [
         "六种语言",
@@ -177,7 +177,7 @@
       ]
     ],
     "docsTitle": "政策与帮助",
-    "closingTitle": "以更安静的方式，开始新的一天。",
+    "closingTitle": "以更安静的方式\n开始新的一天",
     "closingBody": "知否运势是知否的中国大陆版，免费，适用于 iPhone 和 iPad。",
     "app": "网页版",
     "appIntro": "塔罗、周易、星座运势、本命星盘，以及骰子、硬币与转盘。",
