@@ -178,7 +178,20 @@
     ],
     "docsTitle": "Policies and help",
     "closingTitle": "A quieter way to begin the day.",
-    "closingBody": "Zhifou Fortune is the free China mainland edition of Zhifou, for iPhone and iPad."
+    "closingBody": "Zhifou Fortune is the free China mainland edition of Zhifou, for iPhone and iPad.",
+    "app": "Try it online",
+    "appIntro": "Tarot, the I Ching, horoscopes, a birth chart, and dice, coin and wheel. Everything is calculated in your browser; nothing is uploaded.",
+    "appCta": "Try it online",
+    "appMeta": "Web version · no install, no account",
+    "appNoScript": "The online tools need JavaScript.",
+    "appNote": "The web version does not read your location or calendar and saves nothing; refreshing the page clears it. The 知否运势 app has the full feature set.",
+    "appTabs": {
+      "tarot": "Tarot",
+      "iching": "I Ching",
+      "horoscope": "Horoscope",
+      "chart": "Birth Chart",
+      "tools": "Tools"
+    }
   },
   "privacy": [
     {
@@ -292,7 +305,8 @@
       "id": "website",
       "title": "12. About these web pages",
       "paragraphs": [
-        "These pages are static documents hosted on GitHub Pages. They use no cookies, forms, ads or analytics, and load nothing from other sites. GitHub may process technical information such as your IP address to serve and secure the pages, under its own privacy statement; its servers are outside mainland China. The app also includes offline copies of this policy and the Terms of Use in Settings."
+        "These pages are static documents hosted on GitHub Pages. They use no cookies, forms, ads or analytics, and load nothing from other sites. GitHub may process technical information such as your IP address to serve and secure the pages, under its own privacy statement; its servers are outside mainland China. The app also includes offline copies of this policy and the Terms of Use in Settings.",
+        "The tarot, I Ching, horoscope, birth chart and tools on the “Try it online” page are calculated by your browser on your device. The questions, birth date and time you enter are not uploaded, stored or sent to anyone, and are cleared when you close or refresh the page."
       ]
     },
     {
