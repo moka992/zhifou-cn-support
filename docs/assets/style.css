@@ -175,14 +175,27 @@ p, li { text-wrap: pretty; }
 .hero-devices .side { transform: translateY(14%); opacity: .96; }
 .hero-devices .center { transform: translateY(2%); z-index: 1; }
 
-/* ---------- Device frame ---------- */
-.device { margin: 0; position: relative; border-radius: 15% / 7%; padding: 2.6%; background: linear-gradient(145deg, #2b2a33, #0e0e12); box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, .08); }
-.device img { border-radius: 12.8% / 5.95%; width: 100%; background: var(--bg-3); }
+/* ---------- Device frame ----------
+   An iPhone 15 Pro-style frame: a thin titanium band with side buttons, a black bezel,
+   and the Dynamic Island drawn over the screenshot (screenshots never include it). */
+.device { margin: 0; position: relative; padding: 1.05%; border-radius: 17.5% / 8.1%;
+  background: linear-gradient(135deg, #e2dfe4 0%, #8d8a92 14%, #4d4b51 40%, #2c2b30 58%, #8f8c94 84%, #dedbe0 100%);
+  box-shadow: 0 1px 2px rgba(30, 20, 70, .16), var(--shadow-lg); }
+.device::before, .device::after { content: ""; position: absolute; width: 1.3%; border-radius: 2px; background: linear-gradient(90deg, #5d5b62, #a9a6ad); }
+.device::before { left: -1.1%; top: 17%; height: 26%; border-radius: 2px 0 0 2px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0 11%, transparent 11% 25%, #000 25% 59%, transparent 59% 66%, #000 66%); mask-image: linear-gradient(180deg, #000 0 11%, transparent 11% 25%, #000 25% 59%, transparent 59% 66%, #000 66%); }
+.device::after { right: -1.1%; top: 26%; height: 11.5%; border-radius: 0 2px 2px 0; background: linear-gradient(270deg, #5d5b62, #a9a6ad); }
+.device .bezel { display: block; padding: 2.7%; border-radius: 16.4% / 7.6%; background: #050506; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.device .screen { display: block; position: relative; border-radius: 13.6% / 6.3%; overflow: hidden; background: var(--bg-3); }
+.device img { width: 100%; display: block; }
+.device .island { position: absolute; top: 0; margin-top: 2.7%; left: 50%; width: 31.5%; aspect-ratio: 126 / 37; transform: translateX(-50%); border-radius: 999px; background: #000; }
+.device .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 30%); }
 /* A screen shown only down to a point: the frame fades out instead of closing at the bottom. */
 .device.peek { padding-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
-.device.peek img { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.device.peek .bezel { padding-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.device.peek .screen { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 @media (prefers-color-scheme: dark) {
-  .device { background: linear-gradient(145deg, #2a2838, #111019); box-shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 40px 90px -30px rgba(90, 70, 200, .35), inset 0 0 0 1px rgba(255, 255, 255, .10); }
+  .device { box-shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 40px 90px -30px rgba(90, 70, 200, .35); }
   /* The screenshots are light-mode screens: tone them down so they sit calmly on the night page. */
   .device img { filter: brightness(.82) saturate(.92); }
 }
