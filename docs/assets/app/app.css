@@ -274,3 +274,6 @@ textarea.z-input { resize: vertical; min-height: 56px; }
 }
 .z-btn { white-space: nowrap; }
 .input-note { margin: 8px 0 0 !important; font-size: 12.5px; line-height: 1.5; }
+.app-panel, .app-panel > *, .reading-out, .iching-result, .horo-result, .chart-result { scroll-margin-top: calc(var(--bar) + 84px); }
+.asplist { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); column-gap: 28px; }
+.seg button { flex: 1 1 0; white-space: nowrap; }

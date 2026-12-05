@@ -19,7 +19,7 @@ const S = {
     tapToReveal: '轻点牌面翻开', revealAll: '全部翻开', upright: '正位', reversed: '逆位',
     keywords: '关键词', love: '感情', career: '事业', advice: '建议', imagery: '画面',
     reading: '综合解读', insights: '牌阵观察', verdict: '是否倾向',
-    method: '起卦方式', coins: '三枚铜钱', yarrow: '蓍草揲蓍', plum: '梅花易数 · 时间起卦',
+    method: '起卦方式', coins: '三枚铜钱', yarrow: '蓍草揲蓍', plum: '梅花易数',
     tossLine: '掷一爻', castAll: '一次起完六爻', castYarrow: '揲蓍起卦', castPlum: '以此刻起卦', recast: '重新起卦',
     lineOf: n => `第 ${n} 爻`, linesLeft: n => `还需 ${n} 爻`, heads: '字', tails: '背',
     lineNames: { 6: '老阴 · 动', 7: '少阳', 8: '少阴', 9: '老阳 · 动' },
@@ -58,7 +58,7 @@ const S = {
     tapToReveal: 'Tap a card to turn it over', revealAll: 'Reveal all', upright: 'Upright', reversed: 'Reversed',
     keywords: 'Keywords', love: 'Love', career: 'Work', advice: 'Advice', imagery: 'Imagery',
     reading: 'Reading', insights: 'In this spread', verdict: 'Yes or no',
-    method: 'Method', coins: 'Three coins', yarrow: 'Yarrow stalks', plum: 'Plum Blossom (time)',
+    method: 'Method', coins: 'Three coins', yarrow: 'Yarrow stalks', plum: 'Plum Blossom',
     tossLine: 'Toss a line', castAll: 'Cast all six lines', castYarrow: 'Cast with yarrow', castPlum: 'Cast from this moment', recast: 'Cast again',
     lineOf: n => `Line ${n}`, linesLeft: n => `${n} to go`, heads: 'Yang', tails: 'Yin',
     lineNames: { 6: 'Old yin · moving', 7: 'Young yang', 8: 'Young yin', 9: 'Old yang · moving' },
@@ -361,18 +361,18 @@ async function renderTarot(panel) {
     const sp = st.spread, revealed = new Set();
     const xs = sp.positions.map(p => p.x), ys = sp.positions.map(p => p.y);
     const spanX = Math.max(...xs) - Math.min(...xs) + 1, spanY = Math.max(...ys) - Math.min(...ys) + 1, gap = 1.18, ar = 500 / 866;
-    const aspect = Math.max(0.55, Math.min((spanX * gap) / (spanY * gap / ar), 2.4));
     panel.replaceChildren(h(`<section class="z-card reading">
       ${st.question.trim() ? `<p class="z-quote">“${esc(st.question.trim())}”</p>` : ''}
       <div class="spread-layout">${sp.positions.map((p, i) => `<button type="button" class="slotcard${p.rotated ? ' rot' : ''}" data-i="${i}" aria-label="${esc((ZH ? p.zh : p.en) + ' · ' + S.faceDown)}"><span class="flipper"><span class="side back">${cardBack()}</span><span class="side front">${cardFace(draws[i])}</span></span>${sp.positions.length <= 7 ? `<em>${esc(ZH ? p.zh : p.en)}</em>` : ''}</button>`).join('')}</div>
       <div class="cta"><button class="z-btn glass" type="button" data-act="all">${esc(S.revealAll)}</button></div></section>
       <div class="reading-out"></div>`));
     const layout = panel.querySelector('.spread-layout'), slotsEls = [...layout.children], out = panel.querySelector('.reading-out');
-    layout.style.aspectRatio = aspect.toFixed(3);   // set from script: the page's CSP blocks style attributes
     const place = () => {
-      const W = layout.clientWidth, H = layout.clientHeight;
-      const unitW = W / (spanX * gap), cardW = Math.min(unitW, 150), cardH = cardW / ar;
-      const ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * unitW * gap, oy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * cardH * gap;
+      const W = layout.clientWidth;
+      const unitW = W / (spanX * gap), cardW = Math.min(unitW, sp.positions.length <= 3 ? 170 : 150), cardH = cardW / ar;
+      const label = sp.positions.length <= 7 ? 26 : 0, H = spanY * gap * cardH + label;
+      layout.style.height = H + 'px';   // set from script: the page's CSP blocks style attributes
+      const ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * unitW * gap, oy = (H - label) / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * cardH * gap;
       slotsEls.forEach((el, i) => { const p = sp.positions[i]; el.style.width = cardW + 'px'; el.style.left = (ox + p.x * unitW * gap - cardW / 2) + 'px'; el.style.top = (oy + p.y * cardH * gap - cardH / 2) + 'px'; });
     };
     const ro = new ResizeObserver(place); ro.observe(layout); place();
@@ -650,8 +650,12 @@ async function wheelTool(host) {
       const across = 2 * r * 0.55 * Math.sin(Math.min(seg / 2, Math.PI / 4)), fs = Math.min(20, Math.max(12, across * 0.42));
       const inner = Math.max(r * 0.2, fs * 1.15 / (2 * Math.sin(Math.min(seg / 2, Math.PI / 2)))), avail = r * 0.93 - inner;
       ctx.save(); ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, start, start + seg); ctx.closePath(); ctx.clip();
-      ctx.translate(c + Math.cos(mid) * inner, c + Math.sin(mid) * inner); ctx.rotate(mid);
-      ctx.font = `600 ${fs}px -apple-system, "PingFang SC", system-ui, sans-serif`; ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle';
+      const at = inner + avail / 2;
+      ctx.translate(c + Math.cos(mid) * at, c + Math.sin(mid) * at); ctx.rotate(mid);
+      // Labels on the left half are turned round so that they never read upside down.
+      const turn = Math.cos(mid) < 0;
+      if (turn) ctx.rotate(Math.PI);
+      ctx.font = `600 ${fs}px -apple-system, "PingFang SC", system-ui, sans-serif`; ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
       let text = label;
       if (ctx.measureText(text).width > avail) { let lo = 0, hi = [...label].length; while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (ctx.measureText([...label].slice(0, m).join('') + '…').width <= avail) lo = m; else hi = m - 1; } text = [...label].slice(0, Math.max(1, lo)).join('').trim() + '…'; }
       ctx.fillText(text, 0, 0); ctx.restore();
@@ -921,9 +925,15 @@ async function renderHoroscope(panel) {
 }
 
 // ===================================================================== Birth chart
+// Zone names that are not offered: births there are entered as China Standard Time (Asia/Shanghai).
+const ZONE_EXCLUDED = new Set(['Asia/Urumqi', 'Asia/Kashgar', 'Asia/Lhasa', 'Asia/Taipei', 'ROC', 'Asia/Ulaanbaatar', 'Asia/Ulan_Bator', 'Asia/Hovd', 'Asia/Choibalsan']);
+const safeZone = z => (!z || ZONE_EXCLUDED.has(z) ? 'Asia/Shanghai' : z);
+
 function zoneOptions(selected) {
+  selected = safeZone(selected);
   let zones = [];
   try { zones = Intl.supportedValuesOf('timeZone'); } catch { zones = ['Asia/Shanghai', 'UTC']; }
+  zones = zones.filter(z => !ZONE_EXCLUDED.has(z));
   if (!zones.includes(selected)) zones = [selected, ...zones];
   if (!zones.includes('Asia/Shanghai')) zones.unshift('Asia/Shanghai');
   return zones.map(z => `<option value="${esc(z)}"${z === selected ? ' selected' : ''}>${esc(z.replaceAll('_', ' '))}</option>`).join('');
@@ -964,7 +974,7 @@ function wheelSVG(chart) {
 
 async function renderChart(panel) {
   await load('astrology');
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai';
+  const zone = safeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
   panel.replaceChildren(h(`<form class="z-card chart-form" novalidate>
     <label class="field"><span>${esc(S.birthDate)}</span><input type="date" name="date" required min="1900-01-01" max="2099-12-31" value="1995-06-15"></label>
     <label class="check"><input type="checkbox" name="known"> <span>${esc(S.knowTime)}</span></label>
