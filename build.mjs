@@ -20,6 +20,10 @@ const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 const codes = ['zh-Hans', 'en'];   // the first is served at the site root
 const ROOT = codes[0];
 const pages = ['privacy', 'terms', 'support'];
+// The online tools (tarot, I Ching, horoscope, birth chart, dice, coin, wheel) live at /app/.
+// They are linked from the overview rather than the top navigation.
+const APP = 'app';
+const APP_TABS = ['tarot', 'iching', 'horoscope', 'chart', 'tools'];
 
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const prose = t => esc(t).replaceAll(EMAIL, `<a href="mailto:${EMAIL}">${EMAIL}</a>`);
@@ -116,6 +120,7 @@ function render(l, page) {
   const u = l.ui, code = l.code, r = (c, p) => rel(code, page, c, p), A = r(ROOT, '') + 'assets/';
   const B = u.brand;
   const title = page ? `${u[page]} · ${B}` : `${B} · ${u.tagline}`;
+  const csp = `default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'${page === APP ? "; connect-src 'self'" : ''}; base-uri 'none'; form-action 'none'`;
   const intro = page ? u[page + 'Intro'] : u.heroLede;
   const brand = `<a class="brand" href="${r(code, '')}"><img src="${A}icon-128.png" width="28" height="28" alt=""><span>${esc(B)}</span></a>`;
   const nav = `<nav class="nav" aria-label="${esc(B)}">` + ['', ...pages].map(p => `<a href="${r(code, p)}"${p === page ? ' aria-current="page"' : ''}>${esc(p ? u[p] : u.home)}</a>`).join('') + '</nav>';
@@ -132,13 +137,14 @@ function render(l, page) {
     `<link rel="alternate" hreflang="x-default" href="${ORIGIN}/${path(ROOT, page)}">`;
   const head = `<!doctype html>
 <html lang="${code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">` +
-    `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">` +
+    `<meta http-equiv="Content-Security-Policy" content="${csp}">` +
     `<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">` +
     `<meta name="theme-color" content="#f7f5fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0b1a" media="(prefers-color-scheme: dark)">` +
     (APP_ID ? `<meta name="apple-itunes-app" content="app-id=${APP_ID}">` : '') +
     `<meta name="description" content="${esc(intro)}"><title>${esc(title)}</title><link rel="canonical" href="${ORIGIN}/${path(code, page)}">${alternates}` +
     `<link rel="stylesheet" href="${A}style.css"><link rel="icon" type="image/png" sizes="32x32" href="${A}icon-32.png"><link rel="apple-touch-icon" href="${A}icon-180.png">` +
     `<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(intro)}"><meta property="og:image" content="${ORIGIN}/assets/icon-512.png"><meta property="og:locale" content="${code.replace('-', '_')}">` +
+    (page === APP ? `<link rel="stylesheet" href="${A}app/app.css"><script type="module" src="${A}app/app.js"></script>` : '') +
     `<script src="${A}site.js" defer></script></head>`;
   const shot = (name, cls = '', eager = false) => `<figure class="device ${cls}${CROPPED[name] ? ' peek' : ''}"><img src="${A}shots/${code}/${name}.webp" width="660" height="${CROPPED[name] ?? 1434}" alt="${esc(u.shotAlt[name])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></figure>`;
   const store = (cls = 'primary') => !APP_STORE ? '' : `<a class="btn ${cls}" href="${APP_STORE}" rel="noreferrer">${icon('download')}<span>${esc(u.appStore)}</span></a>`;
@@ -148,7 +154,7 @@ function render(l, page) {
     const hero = `<section class="hero"><div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div><div class="wrap hero-inner">` +
       `<picture class="hero-icon"><source srcset="${A}icon-dark-512.png" media="(prefers-color-scheme: dark)"><img src="${A}icon-512.png" width="112" height="112" alt="${esc(B)}"></picture>` +
       `<p class="eyebrow">${esc(u.heroEyebrow)}</p><h1 class="display">${lines(u.heroTitle)}</h1><p class="lede">${esc(u.heroLede)}</p>` +
-      `<div class="actions">${store()}<a class="btn ghost" href="#features">${esc(u.ctaTour)}${icon('chevron', 'i')}</a></div>` +
+      `<div class="actions">${store()}<a class="btn primary" href="${r(code, APP)}">${icon('spark')}<span>${esc(u.appCta)}</span></a><a class="btn ghost" href="#features">${esc(u.ctaTour)}${icon('chevron', 'i')}</a></div>` +
       `<ul class="facts">${u.heroFacts.map(f => `<li>${icon('check')}<span>${esc(f)}</span></li>`).join('')}</ul></div>` +
       `<div class="wrap hero-devices">${shot(HERO[0], 'side left')}${shot(HERO[1], 'center', true)}${shot(HERO[2], 'side right')}</div></section>`;
     const features = `<section class="features" id="features" aria-labelledby="features-title"><div class="wrap section-head reveal"><h2 id="features-title" class="headline">${esc(u.featuresTitle)}</h2><p class="lede">${esc(u.featuresLede)}</p></div>` +
@@ -165,18 +171,27 @@ function render(l, page) {
       docCards([[r(code, 'privacy'), 'shield', u.privacy, u.privacyIntro], [r(code, 'terms'), 'scale', u.terms, u.termsIntro], [r(code, 'support'), 'bubble', u.support, u.supportIntro]]) + '</div></section>';
     const closing = `<section class="closing"><div class="aurora soft" aria-hidden="true"><span></span><span></span><span></span></div><div class="wrap closing-inner reveal">` +
       `<picture class="hero-icon small"><source srcset="${A}icon-dark-512.png" media="(prefers-color-scheme: dark)"><img src="${A}icon-512.png" width="80" height="80" alt=""></picture>` +
-      `<h2 class="headline">${esc(u.closingTitle)}</h2><p class="lede">${esc(u.closingBody)}</p><div class="actions">${store()}</div></div></section>`;
+      `<h2 class="headline">${esc(u.closingTitle)}</h2><p class="lede">${esc(u.closingBody)}</p><div class="actions">${store()}<a class="btn primary" href="${r(code, APP)}">${icon('spark')}<span>${esc(u.appCta)}</span></a></div></div></section>`;
     return head + `<body class="page-home">${header}<main id="content">${hero}${features}${prompt}${pillars}${craft}${docs}${closing}</main>${footer}</body></html>\n`;
   }
 
-  const heroIcon = { privacy: 'shield', terms: 'scale', support: 'bubble' }[page];
-  const meta = page === 'support'
+  const heroIcon = { privacy: 'shield', terms: 'scale', support: 'bubble', app: 'spark' }[page];
+  const meta = page === APP
+    ? `<p class="meta"><span>${esc(u.appMeta)}</span></p>`
+    : page === 'support'
     ? `<p class="meta"><span class="live" aria-hidden="true"></span>${esc(u.reply)}</p>`
     : `<p class="meta"><span>${esc(u.updated)} <time datetime="${UPDATED}">${UPDATED}</time></span><span>${esc(u.effective)} <time datetime="${UPDATED}">${UPDATED}</time></span><span>${esc(u.provider)} ${DEVELOPER}</span></p>`;
   const top = `<div class="doc-hero"><div class="aurora soft" aria-hidden="true"><span></span><span></span><span></span></div><div class="wrap"><p class="crumb"><span class="crumb-icon">${icon(heroIcon)}</span><a href="${r(code, '')}">${esc(B)}</a><span aria-hidden="true">/</span><span>${esc(u[page])}</span></p>` +
     `<h1 class="display small">${esc(u[page])}</h1><p class="lede">${esc(intro)}</p>${meta}</div></div>`;
 
   let main;
+  if (page === APP) {
+    const tabs = APP_TABS.map((t, i) => `<button type="button" role="tab" id="tab-${t}" data-tab="${t}" aria-controls="app-panel" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(u.appTabs[t])}</button>`).join('');
+    main = `<main id="content" class="wrap app-main"><div id="app-root" data-base="${A}app/"><div class="app-tabs" role="tablist" aria-label="${esc(u.app)}">${tabs}</div>` +
+      `<section class="app-panel" id="app-panel" role="tabpanel" aria-labelledby="tab-tarot"><noscript><div class="tool-card"><p>${esc(u.appNoScript)}</p></div></noscript></section></div>` +
+      `<p class="app-note">${esc(u.appNote)}</p></main>`;
+    return head + `<body class="page-app">${header}${top}${main}${footer}</body></html>\n`;
+  }
   if (page === 'support') {
     const [contact, ...rest] = l.support, policies = rest.pop();
     const card = `<section class="contact-card" id="contact" aria-labelledby="contact-title"><div class="contact-who"><span class="monogram" aria-hidden="true">YW</span><div><strong>${DEVELOPER}</strong><span>${esc(B)}</span></div></div><div class="contact-copy"><h2 id="contact-title">${esc(contact.title)}</h2>${contact.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>` +
@@ -200,6 +215,12 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'assets'), { recursive: true });
 for (const f of ['style.css', 'site.js']) writeFileSync(join(OUT, 'assets', f), readFileSync(join('src', f), 'utf8'));
 for (const f of ['icon-32.png', 'icon-128.png', 'icon-180.png', 'icon-512.png', 'icon-dark-512.png']) writeFileSync(join(OUT, 'assets', f), readFileSync(join('src/img', f)));
+// Online tools: scripts, styles, content and tarot artwork.
+for (const sub of ['', 'data', 'cards', 'coins', 'vendor']) {
+  const from = join('src/app', sub), to = join(OUT, 'assets/app', sub);
+  mkdirSync(to, { recursive: true });
+  for (const f of readdirSync(from, { withFileTypes: true })) if (f.isFile()) writeFileSync(join(to, f.name), readFileSync(join(from, f.name)));
+}
 for (const c of codes) {
   mkdirSync(join(OUT, 'assets', 'shots', c), { recursive: true });
   for (const n of SHOTS) {
@@ -210,14 +231,14 @@ for (const c of codes) {
 }
 writeFileSync(join(OUT, '.nojekyll'), '');
 let count = 0;
-for (const l of locales) for (const page of ['', ...pages]) {
+for (const l of locales) for (const page of ['', ...pages, APP]) {
   const folder = join(OUT, path(l.code, page));
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, 'index.html'), render(l, page)); count++;
 }
 // /zh-Hans/<page>/ aliases redirect to the root routes, so every language has /<lang>/<page>/.
 const redirect = to => `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"><meta name="robots" content="noindex"><title>${esc(en.ui.brand)}</title></head><body><a href="${to}">${to}</a></body></html>\n`;
-for (const page of ['', ...pages]) {
+for (const page of ['', ...pages, APP]) {
   const folder = join(OUT, ROOT, page);
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, 'index.html'), redirect(`${ORIGIN}/${path(ROOT, page)}`));
@@ -225,5 +246,5 @@ for (const page of ['', ...pages]) {
 writeFileSync(join(OUT, '404.html'), redirect(`${ORIGIN}/`));
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  locales.flatMap(l => ['', ...pages].map(p => `  <url><loc>${ORIGIN}/${path(l.code, p)}</loc><lastmod>${UPDATED}</lastmod></url>`)).join('\n') + '\n</urlset>\n');
+  locales.flatMap(l => ['', ...pages, APP].map(p => `  <url><loc>${ORIGIN}/${path(l.code, p)}</loc><lastmod>${UPDATED}</lastmod></url>`)).join('\n') + '\n</urlset>\n');
 console.log(JSON.stringify({ pages: count, languages: codes }));
