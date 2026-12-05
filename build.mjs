@@ -5,6 +5,7 @@
 // All links are relative, so the site works under https://<user>.github.io/<repo>/.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const ORIGIN = 'https://moka992.github.io/zhifou-cn-support';
 const REPO = 'https://github.com/moka992/zhifou-cn-support';
@@ -17,6 +18,9 @@ const UPDATED = '2026-12-05';
 const DEVELOPER = 'Yusen Wang';
 const EMAIL = 'wm88889@hotmail.com';
 const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+// Short content hashes appended to stylesheet and script URLs, so a new version is fetched at once after an update.
+const ver = f => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 10);
+const V = { style: ver('src/style.css'), site: ver('src/site.js'), appCss: ver('src/app/app.css'), appJs: ver('src/app/app.js') };
 const codes = ['zh-Hans', 'en'];   // the first is served at the site root
 const ROOT = codes[0];
 const pages = ['privacy', 'terms', 'support'];
@@ -142,10 +146,10 @@ function render(l, page) {
     `<meta name="theme-color" content="#f7f5fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0b1a" media="(prefers-color-scheme: dark)">` +
     (APP_ID ? `<meta name="apple-itunes-app" content="app-id=${APP_ID}">` : '') +
     `<meta name="description" content="${esc(intro)}"><title>${esc(title)}</title><link rel="canonical" href="${ORIGIN}/${path(code, page)}">${alternates}` +
-    `<link rel="stylesheet" href="${A}style.css"><link rel="icon" type="image/png" sizes="32x32" href="${A}icon-32.png"><link rel="apple-touch-icon" href="${A}icon-180.png">` +
+    `<link rel="stylesheet" href="${A}style.css?v=${V.style}"><link rel="icon" type="image/png" sizes="32x32" href="${A}icon-32.png"><link rel="apple-touch-icon" href="${A}icon-180.png">` +
     `<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(intro)}"><meta property="og:image" content="${ORIGIN}/assets/icon-512.png"><meta property="og:locale" content="${code.replace('-', '_')}">` +
-    (page === APP ? `<link rel="stylesheet" href="${A}app/app.css"><script type="module" src="${A}app/app.js"></script>` : '') +
-    `<script src="${A}site.js" defer></script></head>`;
+    (page === APP ? `<link rel="stylesheet" href="${A}app/app.css?v=${V.appCss}"><script type="module" src="${A}app/app.js?v=${V.appJs}"></script>` : '') +
+    `<script src="${A}site.js?v=${V.site}" defer></script></head>`;
   const shot = (name, cls = '', eager = false) => `<figure class="device ${cls}${CROPPED[name] ? ' peek' : ''}"><img src="${A}shots/${code}/${name}.webp" width="660" height="${CROPPED[name] ?? 1434}" alt="${esc(u.shotAlt[name])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></figure>`;
   const store = (cls = 'primary') => !APP_STORE ? '' : `<a class="btn ${cls}" href="${APP_STORE}" rel="noreferrer">${icon('download')}<span>${esc(u.appStore)}</span></a>`;
   const docCards = list => `<div class="doc-cards">` + list.map(([href, ic, t, x, ext]) => `<a class="doc-card reveal" href="${href}"${ext ? ' rel="noreferrer"' : ''}><span class="doc-card-icon">${icon(ic)}</span><strong>${esc(t)}</strong><span>${esc(x)}</span><em>${esc(u.read)}${icon(ext ? 'external' : 'arrow')}</em></a>`).join('') + '</div>';
