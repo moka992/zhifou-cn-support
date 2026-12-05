@@ -31,7 +31,7 @@ const S = {
     ingress: (p, s) => `${p}进入${s}`, station: (p, r) => r ? `${p}开始逆行` : `${p}恢复顺行`, newMoon: s => `${s}新月`, fullMoon: s => `${s}满月`,
     spotlight: h => `焦点转向你的「${h}」领域。`, freshStart: h => `在「${h}」领域迎来新的开始，设定一个意图。`, culmination: h => `「${h}」领域迎来高潮，留意被照亮的事。`,
     slowdown: '这颗行星主题进入放缓与反思的阶段。', momentum: '动力回归，逆行期间搁置的计划可以推进了。',
-    birthDate: '出生日期', knowTime: '我知道出生时间', birthTime: '出生时间', timeZone: '出生地时区', name: '称呼（可选）',
+    birthDate: '出生日期', knowTime: '我知道出生时间', birthTime: '出生时间', timeZone: '出生地时区',
     zoneNote: '默认使用本设备的时区；如出生地时区不同，可在此更改。历史夏令时会自动计入。',
     calc: '排盘', placements: '星体落点', aspects: '相位', house: h => `${h}宫`, orb: o => `容许度 ${o}°`,
     noTime: '未填写时间：按当地正午排盘，采用太阳宫位（整宫制），月亮位置可能偏差 ±6.5°。',
@@ -43,6 +43,7 @@ const S = {
     wheelTool: '决策转盘', options: '选项（每行一个）', spin: '转动', defaultOptions: ['是', '否', '再等等', '换个思路', '听从内心', '问问朋友'],
     promptTitle: '深入解读', promptBody: '复制提示词后，可粘贴到你常用的 AI 应用中，继续解读这次结果。', copy: '复制提示词', copied: '已复制', preview: '预览提示词',
     disclaimer: '仅供文化体验、自我反思与娱乐，不构成任何专业建议。',
+    inputNotice: '你在此输入的任何内容均属你的个人行为。所有结果仅供娱乐，不具有任何现实意义。请确保输入内容符合道德与法律规范；本平台不支持任何违反中华人民共和国法律法规的输入。',
     elements: { fire: '火', earth: '土', air: '风', water: '水' },
     aspectNames: { conjunction: '合', sextile: '六合', square: '刑', trine: '拱', quincunx: '梅花相', opposition: '冲' },
     planets: { sun: '太阳', moon: '月亮', mercury: '水星', venus: '金星', mars: '火星', jupiter: '木星', saturn: '土星', uranus: '天王星', neptune: '海王星', pluto: '冥王星', node: '北交点' },
@@ -69,7 +70,7 @@ const S = {
     ingress: (p, s) => `${p} enters ${s}`, station: (p, r) => r ? `${p} turns retrograde` : `${p} turns direct`, newMoon: s => `New Moon in ${s}`, fullMoon: s => `Full Moon in ${s}`,
     spotlight: h => `Spotlight shifts to your ${h.toLowerCase()} zone.`, freshStart: h => `A fresh start in your ${h.toLowerCase()} zone — set an intention.`, culmination: h => `Culmination in your ${h.toLowerCase()} zone — notice what has come to light.`,
     slowdown: "A slower, reflective period for this planet's themes.", momentum: 'Momentum returns — plans paused during the retrograde can move forward.',
-    birthDate: 'Birth date', knowTime: 'I know my birth time', birthTime: 'Birth time', timeZone: 'Time zone of birthplace', name: 'Name (optional)',
+    birthDate: 'Birth date', knowTime: 'I know my birth time', birthTime: 'Birth time', timeZone: 'Time zone of birthplace',
     zoneNote: "Your device's time zone is used by default; change it if you were born somewhere else. Historical daylight saving is included.",
     calc: 'Calculate', placements: 'Placements', aspects: 'Aspects', house: h => `H${h}`, orb: o => `orb ${o}°`,
     noTime: 'No birth time: the chart is cast for local noon with solar whole-sign houses; the Moon may be off by up to ±6.5°.',
@@ -81,6 +82,7 @@ const S = {
     wheelTool: 'Decision wheel', options: 'Options (one per line)', spin: 'Spin', defaultOptions: ['Yes', 'No', 'Wait a little', 'Try another way', 'Follow your heart', 'Ask a friend'],
     promptTitle: 'Deeper reading', promptBody: 'Copy the prompt and paste it into the AI app of your choice to explore this reading.', copy: 'Copy Prompt', copied: 'Copied', preview: 'Preview prompt',
     disclaimer: 'For cultural exploration, reflection and entertainment only. Not professional advice.',
+    inputNotice: "Anything you enter here is entirely your own personal action. All results are for entertainment only and carry no real-world significance. Please make sure your input complies with moral and legal standards; this platform does not support any input that violates the laws and regulations of the People's Republic of China.",
     elements: { fire: 'Fire', earth: 'Earth', air: 'Air', water: 'Water' },
     aspectNames: { conjunction: 'conjunct', sextile: 'sextile', square: 'square', trine: 'trine', quincunx: 'quincunx', opposition: 'opposite' },
     planets: { sun: 'Sun', moon: 'Moon', mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn', uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluto', node: 'North Node' },
@@ -292,6 +294,7 @@ async function renderTarot(panel) {
         ${sp.positions.length > 6 ? `<p class="muted small">${esc(S.morePositions(sp.positions.length - 6))}</p>` : ''}</section>
       <section class="z-card"><p class="z-label">${esc(S.yourQuestion)}</p>
         <textarea class="z-input" rows="2" maxlength="300" placeholder="${esc(S.questionPh)}">${esc(st.question)}</textarea>
+        <p class="muted small input-note">${esc(S.inputNotice)}</p>
         <div class="chips">${sugg.map(x => `<button type="button" class="chip">${esc(x)}</button>`).join('')}</div>
         <label class="switch"><span>${esc(S.reversals)}</span><input type="checkbox" role="switch"${st.reversals ? ' checked' : ''}><i></i></label></section>
       <div class="cta"><button class="z-btn primary big" type="button" data-act="shuffle"><span aria-hidden="true">⇄</span> ${esc(S.shuffleDeck)}</button></div>`));
@@ -411,6 +414,7 @@ async function renderIChing(panel) {
   await load('iching');
   let method = 'coins';
   panel.replaceChildren(h(`<section class="z-card"><textarea class="z-input" rows="2" maxlength="300" placeholder="${esc(S.questionPh)}" aria-label="${esc(S.question)}"></textarea>
+    <p class="muted small input-note">${esc(S.inputNotice)}</p>
     <div class="seg" role="radiogroup" aria-label="${esc(S.method)}">${['coins', 'yarrow', 'plum'].map((m, i) => `<button type="button" role="radio" data-m="${m}" class="${i === 0 ? 'on' : ''}" aria-checked="${i === 0}">${esc(S[m])}</button>`).join('')}</div></section>
     <section class="z-card cast"><div class="cast-area"></div></section><div class="iching-result" aria-live="polite"></div>`));
   const q = panel.querySelector('textarea'), area = panel.querySelector('.cast-area'), out = panel.querySelector('.iching-result');
@@ -962,8 +966,7 @@ async function renderChart(panel) {
   await load('astrology');
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai';
   panel.replaceChildren(h(`<form class="z-card chart-form" novalidate>
-    <div class="grid2"><label class="field"><span>${esc(S.birthDate)}</span><input type="date" name="date" required min="1900-01-01" max="2099-12-31" value="1995-06-15"></label>
-    <label class="field"><span>${esc(S.name)}</span><input type="text" name="name" maxlength="40" autocomplete="off"></label></div>
+    <label class="field"><span>${esc(S.birthDate)}</span><input type="date" name="date" required min="1900-01-01" max="2099-12-31" value="1995-06-15"></label>
     <label class="check"><input type="checkbox" name="known"> <span>${esc(S.knowTime)}</span></label>
     <div class="grid2"><label class="field"><span>${esc(S.birthTime)}</span><input type="time" name="time" value="12:00" disabled></label>
     <label class="field"><span>${esc(S.timeZone)}</span><select name="zone">${zoneOptions(zone)}</select></label></div>
@@ -979,15 +982,15 @@ async function renderChart(panel) {
     const [hh, mm] = known ? (form.time.value || '12:00').split(':').map(Number) : [12, 0];
     const ms = A.zonedTime(y, m, d, hh, mm, form.zone.value);
     out.replaceChildren(h(`<div class="z-card"><p class="muted">${esc(S.loading)}</p></div>`));
-    setTimeout(() => showChart(out, A.natalChart(ms, known), form.name.value.trim(), `${form.date.value}${known ? ' ' + form.time.value : ''} · ${form.zone.value}`), 30);
+    setTimeout(() => showChart(out, A.natalChart(ms, known), `${form.date.value}${known ? ' ' + form.time.value : ''} · ${form.zone.value}`), 30);
   });
 }
 
-function showChart(out, chart, name, when) {
+function showChart(out, chart, when) {
   const sun = chart.placements[0], moon = chart.placements[1];
   const sunSign = A.signIndex(sun.longitude), moonSign = A.signIndex(moon.longitude);
   const kw = i => tx(sign(i)).keywords.join(S.comma);
-  out.replaceChildren(h(`<section class="z-card"><p class="eyebrow grad">${esc(when)}</p><h3>${esc(name ? name + ' · ' : '')}${esc(planetName('sun'))}${ZH ? '' : ' '}${esc(signName(sunSign))} · ${esc(planetName('moon'))}${ZH ? '' : ' '}${esc(signName(moonSign))}</h3>
+  out.replaceChildren(h(`<section class="z-card"><p class="eyebrow grad">${esc(when)}</p><h3>${esc(planetName('sun'))}${ZH ? '' : ' '}${esc(signName(sunSign))} · ${esc(planetName('moon'))}${ZH ? '' : ' '}${esc(signName(moonSign))}</h3>
     <div class="chart-grid"><div class="wheel">${wheelSVG(chart)}</div><div>
       <p><strong>${esc(planetName('sun'))} · ${esc(signName(sunSign))}${S.sep}</strong>${esc(kw(sunSign))}</p><p class="muted">${esc(tx(sign(sunSign)).description)}</p>
       <p><strong>${esc(planetName('moon'))} · ${esc(signName(moonSign))}${S.sep}</strong>${esc(kw(moonSign))}</p>
@@ -997,7 +1000,7 @@ function showChart(out, chart, name, when) {
     <p class="muted small">${esc(S.disclaimer)}</p></section>`));
   const places = chart.placements.map(p => { const hs = chart.house(p.longitude); return `${S.planets[p.id]}: ${A.SIGNS[A.signIndex(p.longitude)]} ${Math.floor(A.norm(p.longitude) % 30)}°${hs ? `, house ${hs}` : ''}${p.retrograde ? ', retrograde' : ''}`; });
   const aspects = chart.aspects.slice(0, 12).map(a => `${S.planets[a.a]} ${S.aspectNames[a.type.id]} ${S.planets[a.b]} (orb ${a.orb.toFixed(1)}°)`);
-  out.append(promptBlock(`${CORE}\n\nInterpret this birth chart${name ? ` for ${name}` : ''} as a portrait: temperament (Sun, Moon), how they love and act (Venus, Mars), how they think (Mercury), and the two or three aspects that define the chart. Be specific to these placements; no generic sign blurbs.\nHouse system: ${chart.timeKnown ? 'none (birthplace not given; ignore houses and the Ascendant)' : 'solar whole sign (birth time unknown: ignore the Ascendant)'}\nPlacements:\n${places.join('\n')}\nMajor aspects:\n${aspects.join('\n')}`));
+  out.append(promptBlock(`${CORE}\n\nInterpret this birth chart as a portrait: temperament (Sun, Moon), how they love and act (Venus, Mars), how they think (Mercury), and the two or three aspects that define the chart. Be specific to these placements; no generic sign blurbs.\nHouse system: ${chart.timeKnown ? 'none (birthplace not given; ignore houses and the Ascendant)' : 'solar whole sign (birth time unknown: ignore the Ascendant)'}\nPlacements:\n${places.join('\n')}\nMajor aspects:\n${aspects.join('\n')}`));
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
