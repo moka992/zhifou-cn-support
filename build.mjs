@@ -175,7 +175,7 @@ function render(l, page) {
       docCards([[r(code, 'privacy'), 'shield', u.privacy, u.privacyIntro], [r(code, 'terms'), 'scale', u.terms, u.termsIntro], [r(code, 'support'), 'bubble', u.support, u.supportIntro]]) + '</div></section>';
     const closing = `<section class="closing"><div class="aurora soft" aria-hidden="true"><span></span><span></span><span></span></div><div class="wrap closing-inner reveal">` +
       `<picture class="hero-icon small"><source srcset="${A}icon-dark-512.png" media="(prefers-color-scheme: dark)"><img src="${A}icon-512.png" width="80" height="80" alt=""></picture>` +
-      `<h2 class="headline">${esc(u.closingTitle)}</h2><p class="lede">${esc(u.closingBody)}</p><div class="actions">${store()}<a class="btn primary" href="${r(code, APP)}">${icon('spark')}<span>${esc(u.appCta)}</span></a></div></div></section>`;
+      `<h2 class="headline">${lines(u.closingTitle)}</h2><p class="lede">${esc(u.closingBody)}</p><div class="actions">${store()}<a class="btn primary" href="${r(code, APP)}">${icon('spark')}<span>${esc(u.appCta)}</span></a></div></div></section>`;
     return head + `<body class="page-home">${header}<main id="content">${hero}${features}${prompt}${pillars}${craft}${docs}${closing}</main>${footer}</body></html>\n`;
   }
 
